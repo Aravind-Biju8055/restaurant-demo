@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>UrbanBite Restaurant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #0b1120;
+      color: #e5e7eb;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.04em;
+    }
+
+    .logo span {
+      color: #f97316;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.4rem;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      color: #e5e7eb;
+      text-decoration: none;
+      opacity: 0.8;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      opacity: 1;
+    }
+
+    .btn-primary {
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(249, 115, 22, 0.45);
+      white-space: nowrap;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2.4rem;
+      align-items: center;
+      padding-bottom: 2.5rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+    }
+
+    .chip {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: #9ca3af;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      margin-bottom: 0.9rem;
+    }
+
+    h1 span {
+      color: #f97316;
+    }
+
+    .subtitle {
+      font-size: 0.97rem;
+      color: #9ca3af;
+      line-height: 1.6;
+      max-width: 32rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .btn-outline {
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: transparent;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+      cursor: pointer;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .hero-badges span {
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 260px;
+    }
+
+    .dish-card {
+      position: relative;
+      border-radius: 1.4rem;
+      overflow: hidden;
+      height: 100%;
+      min-height: 260px;
+      background-image: linear-gradient(to top, rgba(15, 23, 42, 0.85), transparent),
+        url("https://images.pexels.com/photos/1639562/pexels-photo-1639562.jpeg?auto=compress&cs=tinysrgb&w=1200");
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 18px 70px rgba(15, 23, 42, 0.9);
+      padding: 1.2rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .dish-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1.2rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(248, 250, 252, 0.7);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .dish-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.1rem;
+    }
+
+    .dish-sub {
+      font-size: 0.85rem;
+      color: #e5e7eb;
+      opacity: 0.9;
+      margin-bottom: 0.4rem;
+    }
+
+    .dish-meta {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    /* Sections */
+    section {
+      padding-top: 3rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .menu-item {
+      padding: 1rem 0.9rem;
+      border-radius: 1rem;
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 1));
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      font-size: 0.85rem;
+    }
+
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.3rem;
+    }
+
+    .menu-name {
+      font-weight: 600;
+    }
+
+    .menu-price {
+      font-weight: 600;
+      color: #f97316;
+      font-size: 0.9rem;
+    }
+
+    .menu-tag {
+      font-size: 0.7rem;
+      color: #9ca3af;
+      margin-bottom: 0.25rem;
+    }
+
+    .menu-desc {
+      color: #9ca3af;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr;
+      gap: 1.4rem;
+    }
+
+    .info-card {
+      padding: 1.2rem 1.1rem;
+      border-radius: 1.1rem;
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(30, 64, 175, 0.7);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .info-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.3rem 1.5rem;
+      font-size: 0.85rem;
+      margin-top: 0.7rem;
+    }
+
+    .hours-label {
+      color: #9ca3af;
+    }
+
+    .chip-row-small {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.6rem;
+      font-size: 0.75rem;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .contact-row span {
+      color: #9ca3af;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid rgba(30, 64, 175, 0.7);
+      text-align: center;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .info-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      nav ul {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .menu-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="logo">Urban<span>Bite</span></div>
+      <nav>
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#visit">Visit</a></li>
+          <li><a href="#order">Order</a></li>
+        </ul>
+      </nav>
+      <button class="btn-primary">Order Online</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="chip-row">
+          <div class="chip">New: Monsoon Special Menu</div>
+          <div class="chip">Dine-in • Takeaway • Delivery</div>
+        </div>
+        <h1>Comfort food with a <span>modern</span> twist.</h1>
+        <p class="subtitle">
+          UrbanBite brings together bold flavours, locally sourced ingredients and a warm, minimal ambience for your
+          next dinner out (or night in).
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary">View Full Menu</button>
+          <button class="btn-outline">Book a Table</button>
+        </div>
+        <div class="hero-badges">
+          <div><span>4.7★</span> on Foodly • 1.2k+ reviews</div>
+          <div><span>35 min</span> avg delivery time</div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="dish-card">
+          <div class="dish-badge">CHEF'S PICK</div>
+          <div class="dish-title">Smoky Chipotle Pasta Bowl</div>
+          <div class="dish-sub">Fresh herbs • roasted veggies • house-made sauce</div>
+          <div class="dish-meta">Served with garlic bread & a side salad.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="section-header">
+        <div>
+          <h2>Menu highlights</h2>
+          <p class="section-sub">A glimpse of what our guests keep coming back for.</p>
+        </div>
+        <div class="pill">Veg & Non-veg options</div>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-header">
+            <div class="menu-name">Truffle Fries</div>
+            <div class="menu-price">₹260</div>
+          </div>
+          <div class="menu-tag">Starter • Veg</div>
+          <div class="menu-desc">
+            Hand-cut fries tossed in truffle oil, parmesan and fresh herbs.
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-header">
+            <div class="menu-name">UrbanBite Burger</div>
+            <div class="menu-price">₹380</div>
+          </div>
+          <div class="menu-tag">Signature • Non-veg</div>
+          <div class="menu-desc">
+            Juicy grilled patty, caramelised onions, house sauce and brioche bun.
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-header">
+            <div class="menu-name">Creamy Pesto Pasta</div>
+            <div class="menu-price">₹340</div>
+          </div>
+          <div class="menu-tag">Mains • Veg</div>
+          <div class="menu-desc">
+            Basil pesto, cherry tomatoes and toasted pine nuts.
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-header">
+            <div class="menu-name">Sizzling Brownie</div>
+            <div class="menu-price">₹260</div>
+          </div>
+          <div class="menu-tag">Dessert</div>
+          <div class="menu-desc">
+            Classic chocolate brownie served on sizzler with hot chocolate sauce.
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-header">
+            <div class="menu-name">Berry Cool Mocktail</div>
+            <div class="menu-price">₹190</div>
+          </div>
+          <div class="menu-tag">Drinks</div>
+          <div class="menu-desc">
+            Mixed berries, lime and soda — perfectly balanced & refreshing.
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-header">
+            <div class="menu-name">Tandoori Platter</div>
+            <div class="menu-price">₹480</div>
+          </div>
+          <div class="menu-tag">Sharing • Non-veg</div>
+          <div class="menu-desc">
+            Assorted tandoori kebabs with mint chutney and salad.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="section-header">
+        <div>
+          <h2>Visit us</h2>
+          <p class="section-sub">Drop by for a cosy dinner or a quick coffee meetup.</p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Ambience built for conversations</h3>
+          <p>
+            Warm lights, minimal interiors and just the right level of music. We designed UrbanBite to feel like a
+            second living room for our guests — relaxed, unhurried and welcoming.
+          </p>
+          <div class="chip-row-small">
+            <div class="chip">Free Wi-Fi</div>
+            <div class="chip">Charging points near tables</div>
+            <div class="chip">Kid friendly</div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>Timings & address</h3>
+          <div class="hours-grid">
+            <div class="hours-label">Mon–Thu</div>
+            <div>12:00 PM – 11:00 PM</div>
+            <div class="hours-label">Fri–Sun</div>
+            <div>12:00 PM – 12:30 AM</div>
+          </div>
+          <div class="contact-row">
+            <div><span>Address</span> 21, High Street, City Centre</div>
+            <div><span>Phone</span> +91-98765-43210</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="section-header">
+        <div>
+          <h2>Order online</h2>
+          <p class="section-sub">Get your favourites delivered hot & fresh.</p>
+        </div>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>How it works</h3>
+          <p>
+            Choose delivery partner, select your dishes and track your order live from our kitchen to your doorstep.
+          </p>
+          <div class="chip-row-small">
+            <div class="chip">Foodly</div>
+            <div class="chip">QuickEats</div>
+            <div class="chip">DineNow</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <h3>Instant WhatsApp order</h3>
+          <p>Prefer chatting? Drop us a message with your order and location.</p>
+          <button class="btn-primary" style="margin-top:0.7rem;">Order via WhatsApp</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 UrbanBite Restaurant. Demo project designed & built by Aravind.
+    </footer>
+  </main>
+</body>
+</html>
